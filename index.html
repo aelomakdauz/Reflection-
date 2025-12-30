@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Letter for You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* =========================
+       GLOBAL / BACKGROUND SETUP
+       ========================= */
+
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+
+      /* 🔧 BACKGROUND IMAGE CONTROL */
+      background-image: url("background.jpg");
+      background-size: cover;        /* try: cover | contain */
+      background-position: center;   /* try: top, bottom, left, right */
+      background-repeat: no-repeat;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      overflow: hidden;
+    }
+
+    /* =========================
+       MAIN IMAGE ELEMENT
+       ========================= */
+
+    #letterStage {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    /* =========================
+       ENVELOPE SETTINGS
+       ========================= */
+
+    .envelope {
+      width: 777px;          /* 🔧 envelope size */
+      transform: translateY(0px); /* 🔧 envelope vertical position */
+    }
+
+    /* =========================
+       LETTER SETTINGS
+       ========================= */
+
+    .letter {
+      width: 340px;          /* 🔧 letter size */
+      transform: translateY(50px); /* 🔧 letter position */
+    }
+
+    /* =========================
+       BOUNCE ANIMATION
+       ========================= */
+
+    @keyframes bounce {
+      0%   { transform: translateY(0); }
+      30%  { transform: translateY(-15px); }
+      50%  { transform: translateY(0); }
+      70%  { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .bounce {
+      animation: bounce 0.5s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SINGLE IMAGE THAT CHANGES STAGES -->
+  <img
+    id="letterStage"
+    class="envelope"
+    src="sealed-envelope.png"
+    alt="A letter for you"
+  >
+
+  <script>
+    const letterStage = document.getElementById('letterStage');
+
+    const stages = [
+      'sealed-envelope.png',   // Stage 0: sealed-envelope
+      'closed-envelope.png',   // Stage 1: closed-envelope
+      'opened-envelope.png',   // Stage 2: opened envelope
+      'letter.jpg'             // Stage 3: unfolded letter
+    ];
+
+    let currentStage = 0;
+
+    letterStage.addEventListener('click', () => {
+      // Bounce effect
+      letterStage.classList.add('bounce');
+
+      setTimeout(() => {
+        letterStage.classList.remove('bounce');
+
+        currentStage++;
+
+        if (currentStage < stages.length) {
+          letterStage.src = stages[currentStage];
+
+          /* Switch sizing when letter appears */
+          if (currentStage === 3) {
+            letterStage.className = "letter";
+          } else {
+            letterStage.className = "envelope";
+          }
+        }
+      }, 300);
+    });
+  </script>
+
+</body>
+</html>
